@@ -26,7 +26,7 @@ export function createAppCard(app: AppInfo): HTMLElement {
   const body = document.createElement("div");
   body.className = "app-card__body";
 
-  const name = document.createElement("h2");
+  const name = document.createElement("h3");
   name.className = "app-card__name";
   name.textContent = app.name;
 

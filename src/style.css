@@ -71,9 +71,31 @@ h1 {
   font-style: italic;
 }
 
-.app-grid {
+.app-sections {
   width: 100%;
   max-width: 64rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.app-section__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.app-section__description {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.app-grid {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -116,9 +138,16 @@ h1 {
 }
 
 .app-card__logo {
-  width: 3.5rem;
+  width: auto;
   height: 3.5rem;
+  max-width: 100%;
   flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* The RAVE mosaic includes its own wordmark, so it needs more room than the simpler app marks. */
+.app-card[data-app-id="ember-rave-visualizer"] .app-card__logo {
+  height: 4.5rem;
 }
 
 .app-card__body {

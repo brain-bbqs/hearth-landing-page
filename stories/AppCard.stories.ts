@@ -12,6 +12,7 @@ const meta: Meta<AppInfo> = {
     description: "Upload and manage data files for the HEARTH data ecosystem.",
     url: "https://upload.brain-bbqs.org",
     logo: uploadLogo,
+    category: "bbqs",
     status: "live",
   },
 };
