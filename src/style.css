@@ -71,9 +71,24 @@ h1 {
   font-style: italic;
 }
 
-.app-grid {
+.app-sections {
   width: 100%;
   max-width: 64rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.app-section__title {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.app-grid {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

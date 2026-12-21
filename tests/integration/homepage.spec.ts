@@ -4,6 +4,14 @@ test.describe("HEARTH homepage", () => {
   test("renders the HEARTH header", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("img", { name: "HEARTH" })).toBeVisible();
+    const bbqsTools = page.getByRole("region", {
+      name: "BBQS-Developed Tools",
+    });
+    const communityTools = page.getByRole("region", {
+      name: "Community-Developed Tools",
+    });
+    await expect(bbqsTools.getByRole("link")).toHaveCount(3);
+    await expect(communityTools.getByRole("link")).toHaveCount(1);
   });
 
   test("links to the Upload app", async ({ page }) => {
@@ -37,5 +45,18 @@ test.describe("HEARTH homepage", () => {
       "https://encoding-helper.brain-bbqs.org",
     );
     await expect(encodingCard).toHaveAttribute("target", "_blank");
+  });
+
+  test("links to the EMBER RAVE Visualizer app", async ({ page }) => {
+    await page.goto("/");
+    const raveCard = page.getByRole("link", {
+      name: /ember rave visualizer/i,
+    });
+    await expect(raveCard).toBeVisible();
+    await expect(raveCard).toHaveAttribute(
+      "href",
+      "https://rave-visualizer.brain-bbqs.org",
+    );
+    await expect(raveCard).toHaveAttribute("target", "_blank");
   });
 });
