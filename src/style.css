@@ -80,10 +80,17 @@ h1 {
 }
 
 .app-section__title {
-  margin: 0 0 1rem;
-  color: var(--muted);
+  margin: 0 0 0.35rem;
   font-size: 1.1rem;
   letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.app-section__description {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
   text-align: center;
 }
 
@@ -131,9 +138,11 @@ h1 {
 }
 
 .app-card__logo {
-  width: 3.5rem;
+  width: auto;
   height: 3.5rem;
+  max-width: 100%;
   flex-shrink: 0;
+  object-fit: contain;
 }
 
 .app-card__body {

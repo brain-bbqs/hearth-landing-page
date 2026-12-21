@@ -10,6 +10,12 @@ test.describe("HEARTH homepage", () => {
     const communityTools = page.getByRole("region", {
       name: "Community-Developed Tools",
     });
+    await expect(bbqsTools).toContainText(
+      "Custom tools developed in response to input from BBQS consortium members.",
+    );
+    await expect(communityTools).toContainText(
+      "Community-developed tools integrated with EMBER data.",
+    );
     await expect(bbqsTools.getByRole("link")).toHaveCount(3);
     await expect(communityTools.getByRole("link")).toHaveCount(1);
   });
@@ -58,5 +64,15 @@ test.describe("HEARTH homepage", () => {
       "https://rave-visualizer.brain-bbqs.org",
     );
     await expect(raveCard).toHaveAttribute("target", "_blank");
+    const logo = raveCard.locator("img");
+    const ratios = await logo.evaluate((element) => {
+      const image = element as HTMLImageElement;
+      const bounds = image.getBoundingClientRect();
+      return {
+        natural: image.naturalWidth / image.naturalHeight,
+        rendered: bounds.width / bounds.height,
+      };
+    });
+    expect(ratios.rendered).toBeCloseTo(ratios.natural, 2);
   });
 });
