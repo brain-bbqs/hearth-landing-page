@@ -145,6 +145,11 @@ h1 {
   object-fit: contain;
 }
 
+/* The RAVE mosaic includes its own wordmark, so it needs more room than the simpler app marks. */
+.app-card[data-app-id="ember-rave-visualizer"] .app-card__logo {
+  height: 4.5rem;
+}
+
 .app-card__body {
   min-width: 0;
 }

@@ -74,5 +74,13 @@ test.describe("HEARTH homepage", () => {
       };
     });
     expect(ratios.rendered).toBeCloseTo(ratios.natural, 2);
+    const uploadLogo = page
+      .getByRole("link", { name: /^upload/i })
+      .locator("img");
+    const [raveHeight, uploadHeight] = await Promise.all([
+      logo.evaluate((element) => element.getBoundingClientRect().height),
+      uploadLogo.evaluate((element) => element.getBoundingClientRect().height),
+    ]);
+    expect(raveHeight).toBeGreaterThan(uploadHeight * 1.25);
   });
 });
