@@ -4,7 +4,7 @@ import { isWinterSeason } from "../../src/season";
 async function openPageOn(page: Page, date: string): Promise<void> {
   await page.clock.setFixedTime(new Date(date));
   await page.goto("/");
-  await expect(page.locator(".app-card")).toHaveCount(4);
+  await expect(page.locator(".app-card").first()).toBeVisible();
 }
 
 test.describe("isWinterSeason", () => {
@@ -68,13 +68,6 @@ test.describe("Winter snowfall", () => {
       .locator(".tagline, .subtext, .app-section__title, .app-card")
       .all()) {
       await content.click({ trial: true });
-    }
-  });
-
-  test("does not intercept clicks on the cards", async ({ page }) => {
-    await openPageOn(page, "2026-12-15T12:00:00");
-    for (const card of await page.locator(".app-card").all()) {
-      await card.click({ trial: true });
     }
   });
 

@@ -203,7 +203,7 @@ h1 {
   width: var(--flake-size);
   height: var(--flake-size);
   border-radius: 50%;
-  background: #fff;
+  background: var(--fg);
   opacity: 0.6;
   animation: snowfall-fall var(--flake-duration) linear var(--flake-delay)
     infinite;
