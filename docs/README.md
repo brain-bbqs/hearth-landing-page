@@ -13,6 +13,13 @@ App cards are declared in [`src/apps.ts`](../src/apps.ts). To add a new app,
 append an entry with its name, description, target URL, category, and a logo
 (an SVG or PNG placed under `src/assets/`).
 
+## Winter snowfall
+
+The page shows light snow behind its content in December and January, by the
+visitor's local date. The months are set in [`src/season.ts`](../src/season.ts).
+Visitors who ask their system for reduced motion do not see it. The
+`Components/Snowfall` story in Storybook shows the snow all year.
+
 ## Type checking
 
 ```sh

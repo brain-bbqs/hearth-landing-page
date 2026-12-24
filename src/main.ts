@@ -1,6 +1,8 @@
 import "./style.css";
 import { apps, type AppCategory } from "./apps";
 import { createAppCard } from "./components/app-card";
+import { createSnowfall } from "./components/snowfall";
+import { isWinterSeason } from "./season";
 
 function renderApps(): void {
   const grids: Record<AppCategory, HTMLDivElement | null> = {
@@ -11,3 +13,7 @@ function renderApps(): void {
 }
 
 renderApps();
+
+if (isWinterSeason(new Date())) {
+  document.body.append(createSnowfall());
+}

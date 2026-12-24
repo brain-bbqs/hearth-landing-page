@@ -186,3 +186,40 @@ h1 {
   font-size: 0.75rem;
   font-weight: 600;
 }
+
+/* The negative z-index keeps the snow above the page background but behind the text and cards. */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall__flake {
+  position: absolute;
+  top: calc(-1 * var(--flake-size));
+  left: var(--flake-left);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: var(--fg);
+  opacity: 0.6;
+  animation: snowfall-fall var(--flake-duration) linear var(--flake-delay)
+    infinite;
+}
+
+@keyframes snowfall-fall {
+  to {
+    transform: translate(
+      var(--flake-drift),
+      calc(100vh + 2 * var(--flake-size))
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
